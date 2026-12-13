@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MeetingSchedulerModal } from "@/components/MeetingSchedulerModal";
 import { ArrowRight, Mail, Calendar, MapPin, Clock, CheckCircle2, ArrowUpRight } from "lucide-react";
 
 function LinkedinIcon({ className }: { className?: string }) {
@@ -25,8 +24,6 @@ function LinkedinIcon({ className }: { className?: string }) {
 }
 
 export default function ContactPage() {
-  const [isMeetingOpen, setIsMeetingOpen] = useState(false);
-
   return (
     <div className="flex-1 py-10 sm:py-16 px-4 sm:px-8 md:px-16 max-w-6xl mx-auto space-y-12 sm:space-y-16 md:space-y-20">
       {/* Hero */}
@@ -84,12 +81,6 @@ export default function ContactPage() {
               <span>Book on Google Calendar</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
-            <button
-              onClick={() => setIsMeetingOpen(true)}
-              className="min-h-[44px] flex items-center justify-center space-x-1.5 rounded-xl border border-white/10 bg-zinc-800/80 px-4 py-3 text-xs font-medium text-zinc-200 hover:text-white hover:bg-zinc-800 transition-all"
-            >
-              <span>Quick Slot</span>
-            </button>
           </div>
         </div>
 
@@ -190,8 +181,6 @@ export default function ContactPage() {
           <div className="text-zinc-200 text-sm">Mon – Fri / 24h Global Async</div>
         </div>
       </div>
-
-      <MeetingSchedulerModal isOpen={isMeetingOpen} onClose={() => setIsMeetingOpen(false)} />
     </div>
   );
 }

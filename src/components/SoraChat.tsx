@@ -5,7 +5,6 @@ import Image from "next/image";
 import { ChatMessage, ProjectBriefData } from "@/lib/types";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectBriefModal } from "./ProjectBriefModal";
-import { MeetingSchedulerModal } from "./MeetingSchedulerModal";
 import { EmailGate } from "./EmailGate";
 import {
   Calendar,
@@ -59,8 +58,6 @@ export function SoraChat({ conversationId, visitorEmail = "", initialMessages = 
   const [convId, setConvId] = useState<string | undefined>(conversationId);
   const [activeBrief, setActiveBrief] = useState<ProjectBriefData | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
-  const [isMeetingOpen, setIsMeetingOpen] = useState(false);
-  const [meetingBriefData, setMeetingBriefData] = useState<ProjectBriefData | undefined>(undefined);
   const [visitorEmailState, setVisitorEmailState] = useState(visitorEmail);
   const [isCallbackOpen, setIsCallbackOpen] = useState(false);
   const [callbackPhone, setCallbackPhone] = useState("");
@@ -228,9 +225,8 @@ export function SoraChat({ conversationId, visitorEmail = "", initialMessages = 
     setIsBriefOpen(true);
   };
 
-  const openMeeting = (brief?: ProjectBriefData) => {
-    setMeetingBriefData(brief);
-    setIsMeetingOpen(true);
+  const openMeeting = () => {
+    window.open("https://calendar.app.google/am18JEY6EjxrDyZd6", "_blank", "noopener,noreferrer");
   };
 
   const trackContact = (type: "email") => {
@@ -378,13 +374,15 @@ export function SoraChat({ conversationId, visitorEmail = "", initialMessages = 
                               How would you like to continue?
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                              <button
-                                onClick={() => openMeeting(block.projectBrief)}
+                              <a
+                                href="https://calendar.app.google/am18JEY6EjxrDyZd6"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="px-3 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-xs font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5"
                               >
                                 <Calendar className="w-3.5 h-3.5" />
                                 <span>Schedule a call</span>
-                              </button>
+                              </a>
                               <a
                                 href={`mailto:ani@sorateq.com?subject=${encodeURIComponent(
                                   block.projectBrief ? `Project inquiry: ${block.projectBrief.projectName}` : "Project inquiry"
@@ -547,18 +545,9 @@ export function SoraChat({ conversationId, visitorEmail = "", initialMessages = 
           brief={activeBrief}
           isOpen={isBriefOpen}
           onClose={() => setIsBriefOpen(false)}
-          onBookMeeting={() => openMeeting(activeBrief)}
+          onBookMeeting={openMeeting}
         />
       )}
-
-      {/* Meeting Scheduler Modal */}
-      <MeetingSchedulerModal
-        isOpen={isMeetingOpen}
-        onClose={() => setIsMeetingOpen(false)}
-        defaultEmail={visitorEmailState}
-        conversationId={convId}
-        projectBrief={meetingBriefData}
-      />
 
       {/* Callback request dialog */}
       {isCallbackOpen && (
